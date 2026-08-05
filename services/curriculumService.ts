@@ -1,58 +1,49 @@
 import { supabase } from "../lib/supabase";
 import { Curriculum } from "../types/curriculum";
 
-export async function getCurriculum(): Promise<Curriculum[]> {
+const TABLE = "curriculum";
 
-    const { data, error } = await supabase
-        .from("curriculum")
-        .select("*")
-        .order("grade")
-        .order("subject")
-        .order("chapter");
+export async function getCurriculum() {
+  const { data, error } = await supabase
+    .from(TABLE)
+    .select("*")
+    .order("grade")
+    .order("subject");
 
-    if (error) throw error;
+  if (error) throw error;
 
-    return data ?? [];
+  return data as Curriculum[];
 }
 
 export async function createCurriculum(
-    curriculum: Curriculum
+  curriculum: Curriculum
 ) {
+  const { error } = await supabase
+    .from(TABLE)
+    .insert([curriculum]);
 
-    const { data, error } = await supabase
-        .from("curriculum")
-        .insert(curriculum)
-        .select()
-        .single();
-
-    if (error) throw error;
-
-    return data;
+  if (error) throw error;
 }
 
 export async function updateCurriculum(
-    id: string,
-    curriculum: Partial<Curriculum>
+  id: string,
+  curriculum: Curriculum
 ) {
+  const { error } = await supabase
+    .from(TABLE)
+    .update(curriculum)
+    .eq("id", id);
 
-    const { data, error } = await supabase
-        .from("curriculum")
-        .update(curriculum)
-        .eq("id", id)
-        .select()
-        .single();
-
-    if (error) throw error;
-
-    return data;
+  if (error) throw error;
 }
 
-export async function deleteCurriculum(id: string) {
+export async function deleteCurriculum(
+  id: string
+) {
+  const { error } = await supabase
+    .from(TABLE)
+    .delete()
+    .eq("id", id);
 
-    const { error } = await supabase
-        .from("curriculum")
-        .delete()
-        .eq("id", id);
-
-    if (error) throw error;
+  if (error) throw error;
 }

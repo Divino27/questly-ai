@@ -1,23 +1,40 @@
 export interface Curriculum {
+  id?: string;
 
-    id?: string;
+  board: "CBSE" | "ICSE" | "NIOS";
 
-    board: string;
+  grade: number;
 
-    grade: number;
+  subject: string;
 
-    subject: string;
+  term: string;
 
-    chapter: string;
+  unit: string;
 
-    topic: string;
+  chapter: string;
 
-    learning_outcome: string;
+  topic: string;
 
-    difficulty: string;
+  learning_outcome: string;
 
-    bloom_level: string;
+  bloom_level:
+    | "Remember"
+    | "Understand"
+    | "Apply"
+    | "Analyze"
+    | "Evaluate"
+    | "Create";
 
-    created_at?: string;
+  difficulty:
+    | "Easy"
+    | "Medium"
+    | "Hard";
 
+  competency: string;
+
+  hours: number;
+
+  status: "Active" | "Inactive";
+
+  created_at?: string;
 }
