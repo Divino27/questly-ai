@@ -2,6 +2,11 @@
 
 import { Curriculum } from "../../types/curriculum";
 
+import Card from "../ui/Card";
+import Input from "../ui/Input";
+import Select from "../ui/Select";
+import Button from "../ui/Button";
+
 interface CurriculumFormProps {
   curriculum: Curriculum;
   setCurriculum: React.Dispatch<React.SetStateAction<Curriculum>>;
@@ -16,7 +21,7 @@ export default function CurriculumForm({
   loading,
 }: CurriculumFormProps) {
   return (
-    <div className="bg-white rounded-xl shadow p-6">
+    <Card>
 
       <h2 className="text-2xl font-bold mb-6">
         Curriculum Details
@@ -24,156 +29,189 @@ export default function CurriculumForm({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-        <div>
-          <label className="font-medium">Board</label>
+        <Select
+          label="Board"
+          required
+          value={curriculum.board}
+          options={[
+            { label: "CBSE", value: "CBSE" },
+            { label: "ICSE", value: "ICSE" },
+            { label: "NIOS", value: "NIOS" },
+          ]}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              board: e.target.value as Curriculum["board"],
+            })
+          }
+        />
 
-          <select
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.board}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                board: e.target.value,
-              })
-            }
-          >
-            <option>CBSE</option>
-            <option>ICSE</option>
-            <option>State Board</option>
-            <option>IB</option>
-            <option>IGCSE</option>
-          </select>
-        </div>
+        <Input
+          label="Grade"
+          type="number"
+          required
+          value={curriculum.grade}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              grade: Number(e.target.value),
+            })
+          }
+        />
 
-        <div>
-          <label className="font-medium">Grade</label>
+        <Input
+          label="Subject"
+          required
+          value={curriculum.subject}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              subject: e.target.value,
+            })
+          }
+        />
 
-          <input
-            type="number"
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.grade}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                grade: Number(e.target.value),
-              })
-            }
-          />
-        </div>
+        <Input
+          label="Term"
+          value={curriculum.term}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              term: e.target.value,
+            })
+          }
+        />
 
-        <div>
-          <label className="font-medium">Subject</label>
+        <Input
+          label="Unit"
+          value={curriculum.unit}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              unit: e.target.value,
+            })
+          }
+        />
 
-          <input
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.subject}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                subject: e.target.value,
-              })
-            }
-          />
-        </div>
+        <Input
+          label="Chapter"
+          value={curriculum.chapter}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              chapter: e.target.value,
+            })
+          }
+        />
 
-        <div>
-          <label className="font-medium">Chapter</label>
+        <Input
+          label="Topic"
+          value={curriculum.topic}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              topic: e.target.value,
+            })
+          }
+        />
 
-          <input
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.chapter}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                chapter: e.target.value,
-              })
-            }
-          />
-        </div>
+        <Input
+          label="Learning Outcome"
+          value={curriculum.learning_outcome}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              learning_outcome: e.target.value,
+            })
+          }
+        />
 
-        <div>
-          <label className="font-medium">Topic</label>
+        <Select
+          label="Bloom Level"
+          value={curriculum.bloom_level}
+          options={[
+            { label: "Remember", value: "Remember" },
+            { label: "Understand", value: "Understand" },
+            { label: "Apply", value: "Apply" },
+            { label: "Analyze", value: "Analyze" },
+            { label: "Evaluate", value: "Evaluate" },
+            { label: "Create", value: "Create" },
+          ]}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              bloom_level: e.target.value as Curriculum["bloom_level"],
+            })
+          }
+        />
 
-          <input
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.topic}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                topic: e.target.value,
-              })
-            }
-          />
-        </div>
+        <Select
+          label="Difficulty"
+          value={curriculum.difficulty}
+          options={[
+            { label: "Easy", value: "Easy" },
+            { label: "Medium", value: "Medium" },
+            { label: "Hard", value: "Hard" },
+          ]}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              difficulty: e.target.value as Curriculum["difficulty"],
+            })
+          }
+        />
 
-        <div>
-          <label className="font-medium">Learning Outcome</label>
+        <Input
+          label="Competency"
+          value={curriculum.competency}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              competency: e.target.value,
+            })
+          }
+        />
 
-          <input
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.learning_outcome}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                learning_outcome: e.target.value,
-              })
-            }
-          />
-        </div>
+        <Input
+          label="Teaching Hours"
+          type="number"
+          value={curriculum.hours}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              hours: Number(e.target.value),
+            })
+          }
+        />
 
-        <div>
-          <label className="font-medium">Difficulty</label>
-
-          <select
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.difficulty}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                difficulty: e.target.value,
-              })
-            }
-          >
-            <option>Easy</option>
-            <option>Medium</option>
-            <option>Hard</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="font-medium">Bloom Level</label>
-
-          <select
-            className="border rounded-lg w-full p-3 mt-2"
-            value={curriculum.bloom_level}
-            onChange={(e) =>
-              setCurriculum({
-                ...curriculum,
-                bloom_level: e.target.value,
-              })
-            }
-          >
-            <option>Remember</option>
-            <option>Understand</option>
-            <option>Apply</option>
-            <option>Analyze</option>
-            <option>Evaluate</option>
-            <option>Create</option>
-          </select>
-        </div>
+        <Select
+          label="Status"
+          value={curriculum.status}
+          options={[
+            { label: "Active", value: "Active" },
+            { label: "Inactive", value: "Inactive" },
+          ]}
+          onChange={(e) =>
+            setCurriculum({
+              ...curriculum,
+              status: e.target.value as Curriculum["status"],
+            })
+          }
+        />
 
       </div>
 
       <div className="mt-8 flex justify-end">
-        <button
+
+        <Button
+          loading={loading}
           onClick={onSave}
-          disabled={loading}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
         >
-          {loading ? "Saving..." : "Save Curriculum"}
-        </button>
+          Save Curriculum
+        </Button>
+
       </div>
 
-    </div>
+    </Card>
   );
 }

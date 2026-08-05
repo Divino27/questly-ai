@@ -1,8 +1,13 @@
 "use client";
 
+import { useState } from "react";
+
 import AssessmentTable from "../../../components/assessments/AssessmentTable";
+import { Assessment } from "../../../types/assessment";
 
 export default function AssessmentsPage() {
+  const [assessments] = useState<Assessment[]>([]);
+
   return (
     <div className="space-y-6">
 
@@ -22,7 +27,11 @@ export default function AssessmentsPage() {
 
       </div>
 
-      <AssessmentTable />
+      <AssessmentTable
+        assessments={assessments}
+        onEdit={(assessment) => console.log("Edit", assessment)}
+        onDelete={(id) => console.log("Delete", id)}
+      />
 
     </div>
   );
